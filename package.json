@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/**/*.test.js",
     "start": "node --env-file-if-exists=.env server.js",
-    "pretest": "eslint **/*.js",
+    "pretest": "eslint modules/decode-post-id.js test/**/*.js",
     "dev": "node --watch --env-file-if-exists=.env server.js"
   },
   "keywords": [],

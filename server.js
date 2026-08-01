@@ -10,6 +10,7 @@ const { Op } = require('sequelize');
 const { LRUCache } = require( 'lru-cache' );
 
 const models = require( './models' );
+const decodePostId = require( './modules/decode-post-id' );
 
 const LISTEN_PORT = process.env.PORT || 3000;
 const JSON_INDENTATION = 4;
@@ -683,11 +684,20 @@ server.get(
                 }
             );
         } else {
+            const decodedId = decodePostId( hashids, request.params.id );
+
+            if ( decodedId === null ) {
+                response.status( NOT_FOUND_STATUS_CODE );
+                response.end();
+
+                return;
+            }
+
             query.where = Object.assign(
                 {},
                 query.where,
                 {
-                    id: hashids.decode( request.params.id ),
+                    id: decodedId,
                 }
             );
         }
